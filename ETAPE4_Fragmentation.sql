@@ -1,0 +1,123 @@
+-------------------------------------------
+DROP DATABASE LINK LINK_BD1;
+--DROP TABLE LIGNES_VENTES CASCADE CONSTRAINTS;
+--DROP TABLE VENTES CASCADE CONSTRAINTS;
+--DROP TABLE MAGASINS CASCADE CONSTRAINTS;
+--DROP TABLE ARTICLES CASCADE CONSTRAINTS;
+--DROP TABLE CLIENTS CASCADE CONSTRAINTS;
+DROP DATABASE LINK LINK_BD2;
+-------------------------------------------
+
+
+--------------------------------------------------------------------------------------
+-- Dans GAMES_USER, création d'un DBLink
+CREATE DATABASE LINK LINK_BD2
+CONNECT TO GAMES_USER2 IDENTIFIED BY oracle
+USING '(DESCRIPTION=
+    (ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521))
+    (CONNECT_DATA=(SERVER=DEDICATED)(SID=orclcdb))
+)';
+
+SELECT * FROM DUAL@LINK_BD2;
+
+--------------------------------------------------------------------------------------
+-- Dans GAMES_USER2, recréation du link et test
+CREATE DATABASE LINK LINK_BD1
+CONNECT TO GAMES_USER IDENTIFIED BY oracle
+USING '(DESCRIPTION=
+    (ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521)))
+    (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=orclcdb))
+)';
+
+SELECT * FROM DUAL@LINK_BD1;
+
+
+
+
+--------------------------------------------------------------------------------------
+-- Dans GAMES_USER2
+
+----------- 1. Tables répliquées 
+
+---CLIENTS
+CREATE TABLE CLIENTS AS SELECT * FROM GAMES_USER.CLIENTS@LINK_BD1;
+ALTER TABLE CLIENTS ADD CONSTRAINT pk_clients_bd2 PRIMARY KEY (IdClient);
+
+---ARTICLES
+CREATE TABLE ARTICLES AS SELECT * FROM GAMES_USER.ARTICLES@LINK_BD1;
+ALTER TABLE ARTICLES ADD CONSTRAINT pk_articles_bd2 PRIMARY KEY (IdArticle, Console);
+
+
+
+----------- 2. Tables fragmentées (code postal entre 5000 et 9999)
+
+---MAGASINS
+CREATE TABLE MAGASINS AS 
+SELECT * FROM GAMES_USER.MAGASINS@LINK_BD1 
+WHERE CodePostalMagasin BETWEEN 5000 AND 9999; 
+
+ALTER TABLE MAGASINS ADD CONSTRAINT pk_magasins_bd2 PRIMARY KEY (IdMagasin);
+
+---VENTES
+CREATE TABLE VENTES AS 
+SELECT v.IdVente, v.IdClient, v.IdMagasin, v.DateAchat, v.URLTicket
+FROM GAMES_USER.VENTES@LINK_BD1 v
+JOIN GAMES_USER.MAGASINS@LINK_BD1 m ON v.IdMagasin = m.IdMagasin
+WHERE m.CodePostalMagasin BETWEEN 5000 AND 9999; 
+
+ALTER TABLE VENTES ADD CONSTRAINT pk_ventes_bd2 PRIMARY KEY (IdVente);
+ALTER TABLE VENTES ADD CONSTRAINT fk_ventes_clients_bd2 FOREIGN KEY (IdClient) REFERENCES CLIENTS(IdClient);
+ALTER TABLE VENTES ADD CONSTRAINT fk_ventes_magasins_bd2 FOREIGN KEY (IdMagasin) REFERENCES MAGASINS(IdMagasin);
+
+---LIGNES_VENTES 
+CREATE TABLE LIGNES_VENTES AS 
+SELECT * FROM GAMES_USER.LIGNES_VENTES@LINK_BD1
+WHERE IdVente IN (SELECT IdVente FROM VENTES);
+
+ALTER TABLE LIGNES_VENTES ADD CONSTRAINT pk_lignes_ventes_bd2 PRIMARY KEY (IdLigneVente);
+ALTER TABLE LIGNES_VENTES ADD CONSTRAINT fk_lignes_ventes_bd2 FOREIGN KEY (IdVente) REFERENCES VENTES(IdVente);
+ALTER TABLE LIGNES_VENTES ADD CONSTRAINT fk_lignes_articles_bd2 FOREIGN KEY (IdArticle, Console) REFERENCES ARTICLES(IdArticle, Console);
+
+
+
+
+--------------------------------------------------------------------------------------
+-- Dans GAMES_USER
+
+----------- Tables supprimées (code postal entre 5000 et 9999)
+
+---LIGNES_VENTES 
+DELETE FROM LIGNES_VENTES 
+WHERE IdVente IN (
+    SELECT v.IdVente 
+    FROM VENTES v
+    JOIN MAGASINS m ON v.IdMagasin = m.IdMagasin
+    WHERE m.CodePostalMagasin BETWEEN 5000 AND 9999
+);
+
+---VENTES 
+DELETE FROM VENTES 
+WHERE IdMagasin IN (
+    SELECT IdMagasin FROM MAGASINS WHERE CodePostalMagasin BETWEEN 5000 AND 9999
+);
+
+---MAGASINS
+DELETE FROM MAGASINS WHERE CodePostalMagasin BETWEEN 5000 AND 9999;
+
+COMMIT;
+
+
+
+
+--------------------------------------------------------------------------------------
+-- tests
+SELECT COUNT(*) as NB_CLIENTS FROM CLIENTS;
+SELECT COUNT(*) as NB_ARTICLES FROM ARTICLES;
+SELECT COUNT(*) as NB_MAGASINS FROM MAGASINS;
+SELECT COUNT(*) as NB_VENTES FROM VENTES;
+SELECT COUNT(*) as NB_LIGNES FROM LIGNES_VENTES;
+
+
+
+
+

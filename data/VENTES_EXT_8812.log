@@ -1,0 +1,56 @@
+
+
+ LOG file opened at 11/29/25 13:58:32
+
+Total Number of Files=1
+
+Data File: ventes_games.txt
+
+Log File: VENTES_EXT_8812.log
+
+
+
+ LOG file opened at 11/29/25 13:58:32
+
+Bad File: VENTES_EXT_8812.bad
+
+Field Definitions for table VENTES_EXT
+  Record format DELIMITED BY NEWLINE
+  Data in file has same endianness as the platform
+  Rows with all null fields are accepted
+
+  Fields in Data Source: 
+
+    IDVENTE                         CHAR (255)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    IDCLIENT                        CHAR (255)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    NOMCLIENT                       CHAR (100)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    PRENOMCLIENT                    CHAR (100)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    EMAILCLIENT                     CHAR (200)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    IDMAGASIN                       CHAR (255)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    NOMMAGASIN                      CHAR (100)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    CODEPOSTALMAGASIN               CHAR (255)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    LISTEACHATS                     CHAR (4000)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    DATEACHAT                       CHAR (50)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader
+    URLTICKET                       CHAR (500)
+      Terminated by ";"
+      Trim whitespace same as SQL Loader

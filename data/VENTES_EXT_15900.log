@@ -1,0 +1,112 @@
+
+
+ Fichier LOG ouvert à 11/30/25 16:23:50
+
+Nombre total de fichiers=1
+
+Fichier de données : ventes_games.txt
+
+Fichier journal : VENTES_EXT_15900.log
+
+
+
+ Fichier LOG ouvert à 11/30/25 16:23:51
+
+Fichier des enregistrements refusés : VENTES_EXT_15900.bad
+
+Définitions de champ pour la table VENTES_EXT
+  Format d'enregistrement DELIMITED BY NEWLINE
+  Les données du fichier ont le même format endian que la plate-forme
+  Les lignes avec tous les champs null sont acceptées
+
+  Champs dans la source de données : 
+
+    IDVENTE                         CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    IDCLIENT                        CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    NOMCLIENT                       CHAR (100)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    PRENOMCLIENT                    CHAR (100)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    EMAILCLIENT                     CHAR (200)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    IDMAGASIN                       CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    NOMMAGASIN                      CHAR (100)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    CODEPOSTALMAGASIN               CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    LISTEACHATS                     CHAR (4000)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    DATEACHAT                       CHAR (50)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    URLTICKET                       CHAR (500)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+
+
+ Fichier LOG ouvert à 11/30/25 16:25:54
+
+Nombre total de fichiers=1
+
+Fichier de données : ventes_games.txt
+
+Fichier journal : VENTES_EXT_15900.log
+
+
+
+ Fichier LOG ouvert à 11/30/25 16:25:54
+
+Fichier des enregistrements refusés : VENTES_EXT_15900.bad
+
+Définitions de champ pour la table VENTES_EXT
+  Format d'enregistrement DELIMITED BY NEWLINE
+  Les données du fichier ont le même format endian que la plate-forme
+  Les lignes avec tous les champs null sont acceptées
+
+  Champs dans la source de données : 
+
+    IDVENTE                         CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    IDCLIENT                        CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    NOMCLIENT                       CHAR (100)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    PRENOMCLIENT                    CHAR (100)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    EMAILCLIENT                     CHAR (200)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    IDMAGASIN                       CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    NOMMAGASIN                      CHAR (100)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    CODEPOSTALMAGASIN               CHAR (255)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    LISTEACHATS                     CHAR (4000)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    DATEACHAT                       CHAR (50)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
+    URLTICKET                       CHAR (500)
+      Terminé par ";"
+      Ajustement de l'espace identique à SQL Loader
